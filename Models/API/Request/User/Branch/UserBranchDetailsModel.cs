@@ -40,5 +40,9 @@ namespace Gizmo.Web.Api.Models
 
         [Key(5)]
         public int? FreeDevices { get; init; }
+
+        /// <summary>GUIDs of the branch photos in display order.</summary>
+        [Key(6)]
+        public System.Guid[] PhotoGuids { get; init; } = [];
     }
 }

@@ -169,5 +169,9 @@ namespace Gizmo.Web.Api.Models
         /// <inheritdoc/>
         [MessagePack.Key(36)]
         public decimal Longitude { get; init; }
+
+        /// <summary>Ordered photo references on a branch detail response.</summary>
+        [MessagePack.Key(37)]
+        public BranchPhotoModel[] Photos { get; set; } = [];
     }
 }

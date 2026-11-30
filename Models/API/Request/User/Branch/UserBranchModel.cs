@@ -118,5 +118,9 @@ namespace Gizmo.Web.Api.Models
         /// </summary>
         [Key(17)]
         public decimal Longitude { get; init; }
+
+        /// <summary>GUID of the first photo available for the branch.</summary>
+        [Key(18)]
+        public Guid? CoverPhotoGuid { get; init; }
     }
 }

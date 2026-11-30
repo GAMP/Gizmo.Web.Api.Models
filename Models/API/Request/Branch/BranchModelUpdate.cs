@@ -170,5 +170,9 @@ namespace Gizmo.Web.Api.Models
         [MessagePack.Key(33)]
         [Range(-180d, 180d)]
         public decimal Longitude { get; init; }
+
+        /// <summary>Ordered file image IDs. Null leaves the photos unspecified.</summary>
+        [MessagePack.Key(34)]
+        public int[]? PhotoImageIds { get; init; }
     }
 }
