@@ -3,7 +3,7 @@
     public enum UserAgreementAudience
     {
         Everywhere = 0,
-        WindowsOnly = 1,
+        ClientOnly = 1,
         MobileOnly = 2,
     }
 }

@@ -44,5 +44,9 @@ namespace Gizmo.Web.Api.Models
         /// <summary>GUIDs of the branch photos in display order.</summary>
         [Key(6)]
         public System.Guid[] PhotoGuids { get; init; } = [];
+
+        /// <summary>Indicative hourly prices for this branch, when available.</summary>
+        [Key(7)]
+        public UserReservationPriceSummaryModel? PriceSummary { get; init; }
     }
 }
