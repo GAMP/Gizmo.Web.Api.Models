@@ -50,6 +50,12 @@ namespace Gizmo.Web.Api.Models
         /// Cancellation grace period in minutes; null when not set.
         /// </summary>
         [Key(6)]
-        public int? CancellationGracePeriod { get; init; } 
+        public int? CancellationGracePeriod { get; init; }
+
+        /// <summary>
+        /// Percentage of the refundable amount returned on eligible cancellation.
+        /// </summary>
+        [Key(7)]
+        public decimal? CancellationRefundPercentage { get; init; }
     }
 }
