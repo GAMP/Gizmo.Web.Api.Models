@@ -113,5 +113,12 @@ namespace Gizmo.Web.Api.Models
         [Key(12)]
         [JsonPropertyOrder(12)]
         public string? WelcomeDescription { get; init; }
+
+        /// <summary>
+        /// Configured items for the About screen.
+        /// </summary>
+        [Key(13)]
+        [JsonPropertyOrder(13)]
+        public UserMobileAboutItemModel[] AboutItems { get; init; } = [];
     }
 }
