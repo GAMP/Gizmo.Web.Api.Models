@@ -20,5 +20,9 @@ namespace Gizmo.Web.Api.Models
         /// <summary>Built-in icon key.</summary>
         [Key(4)]
         public string? Icon { get; init; }
+
+        /// <summary>GUID of the icon uploaded by the operator; null shows the built-in icon of the item kind.</summary>
+        [Key(5)]
+        public System.Guid? IconImageGuid { get; init; }
     }
 }

@@ -172,5 +172,9 @@ namespace Gizmo.Web.Api.Models
         /// <summary>Ordered file image IDs. Null leaves the photos unspecified.</summary>
         [MessagePack.Key(33)]
         public int[]? PhotoImageIds { get; init; }
+
+        /// <summary>File image IDs of the small copies for cards, by the index of <see cref="PhotoImageIds"/>; null items or a shorter array mean no copy.</summary>
+        [MessagePack.Key(34)]
+        public int?[]? PhotoThumbnailImageIds { get; init; }
     }
 }
