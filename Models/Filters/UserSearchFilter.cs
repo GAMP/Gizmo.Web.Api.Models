@@ -23,5 +23,11 @@ namespace Gizmo.Web.Api.Models
         [MessagePack.Key(2)]
         [Required()]
         public string SearchValue { get; set; } = null!;
+
+        /// <summary>
+        /// Gets or sets if only exact (case insensitive) matches should be returned.
+        /// </summary>
+        [MessagePack.Key(3)]
+        public bool IsExactMatch { get; set; }
     }
 }
