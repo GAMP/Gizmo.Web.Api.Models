@@ -100,9 +100,6 @@ namespace Gizmo.Web.Api.Models
         [MessagePack.Key(21)]
         public bool UserLoginDisabled { get; set; }
 
-        [MessagePack.Key(43)]
-        public bool TimeProductPurchaseRequired { get; set; }
-
         #endregion
 
         #region UserOnlineDeposit
