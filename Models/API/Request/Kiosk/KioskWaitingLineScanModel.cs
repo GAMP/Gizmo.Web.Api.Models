@@ -7,7 +7,7 @@ namespace Gizmo.Web.Api.Models
     /// Card scan at a queue kiosk.
     /// </summary>
     /// <remarks>
-    /// Sent in the request body so card numbers stay out of URLs and server logs.
+    /// Sent in the request body so codes stay out of URLs and server logs.
     /// </remarks>
     [MessagePackObject]
     public sealed class KioskWaitingLineScanModel : IWebApiModel
@@ -19,9 +19,9 @@ namespace Gizmo.Web.Api.Models
         public int BranchId { get; init; }
 
         /// <summary>
-        /// Card number (user identification), letters and digits, at most 64 characters.
+        /// Code read at the kiosk, scanned or typed, matched against users' attribute values; letters and digits, at most 64 characters.
         /// </summary>
         [Key(1)]
-        public string? CardNumber { get; init; }
+        public string? Code { get; init; }
     }
 }
