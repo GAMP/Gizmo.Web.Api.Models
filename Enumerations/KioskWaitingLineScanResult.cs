@@ -36,7 +36,7 @@ namespace Gizmo.Web.Api.Models
         AgeRestricted = 5,
 
         /// <summary>
-        /// The member is logged in on a PC of the location.
+        /// The member is logged in on a PC at any location.
         /// </summary>
         AlreadyLoggedIn = 6,
 
