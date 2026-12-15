@@ -14,6 +14,7 @@ namespace Gizmo.Web.Api.Models
     [MessagePack.Union(1, typeof(CodeInputRequiredResult))]
     [MessagePack.Union(2, typeof(RedirectRequiredResult))]
     [MessagePack.Union(3, typeof(CallRequiredResult))]
+    [MessagePack.Union(4, typeof(ApprovalRequiredResult))]
     public abstract class VerificationStartResultModelBase : IWebApiModel
     {
     }
@@ -132,5 +133,36 @@ namespace Gizmo.Web.Api.Models
         /// </summary>
         [Key(3)]
         public Guid CapabilityGuid { get; set; }
+    }
+
+    /// <summary>
+    /// The user must confirm the request shown on their phone; completion arrives asynchronously.
+    /// </summary>
+    [MessagePackObject]
+    public sealed class ApprovalRequiredResult : VerificationStartResultModelBase
+    {
+        /// <summary>
+        /// Token value for completing the verification.
+        /// </summary>
+        [Key(0)]
+        public string Token { get; set; } = null!;
+
+        /// <summary>
+        /// Number of seconds before the token expires.
+        /// </summary>
+        [Key(1)]
+        public int ExpiresInSeconds { get; set; }
+
+        /// <summary>
+        /// Capability guid identifying the delivery mechanism that was started.
+        /// </summary>
+        [Key(2)]
+        public Guid CapabilityGuid { get; set; }
+
+        /// <summary>
+        /// Masked recipient address the confirmation request was sent to, when known.
+        /// </summary>
+        [Key(3)]
+        public string? MaskedRecipientAddress { get; set; }
     }
 }
