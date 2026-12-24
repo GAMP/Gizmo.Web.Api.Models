@@ -61,5 +61,17 @@ namespace Gizmo.Web.Api.Models
         /// </summary>
         [MessagePack.Key(8)]
         public bool IsDelivered { get; init; }
+
+        /// <summary>
+        /// Order points total.
+        /// </summary>
+        [MessagePack.Key(9)]
+        public int PointsTotal { get; init; }
+
+        /// <summary>
+        /// Payment method the user chose when placing the order.
+        /// </summary>
+        [MessagePack.Key(10)]
+        public int? PreferredPaymentMethodId { get; init; }
     }
 }
