@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Gizmo.Web.Api.Models
@@ -50,5 +51,15 @@ namespace Gizmo.Web.Api.Models
         /// </remarks>
         [MessagePack.Key(3)]
         public bool AllowPartial { get; init; }
+
+        /// <summary>
+        /// Time from which a card (payment terminal) refund becomes available.
+        /// </summary>
+        /// <remarks>
+        /// When not <see langword="null"/> and still in the future the refund with money returned to the card is rejected until this time (a void without refund is still allowed).<br></br>
+        /// <see langword="null"/> when no time restriction applies.
+        /// </remarks>
+        [MessagePack.Key(4)]
+        public DateTime? RefundAvailableAt { get; init; }
     }
 }
