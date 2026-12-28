@@ -61,5 +61,14 @@ namespace Gizmo.Web.Api.Models
         /// </remarks>
         [MessagePack.Key(4)]
         public DateTime? RefundAvailableAt { get; init; }
+
+        /// <summary>
+        /// Indicates that the refund period has expired.
+        /// </summary>
+        /// <remarks>
+        /// When <see langword="true"/> both the refund and the void without refund are rejected for the current operator.
+        /// </remarks>
+        [MessagePack.Key(5)]
+        public bool IsRefundPeriodExpired { get; init; }
     }
 }
