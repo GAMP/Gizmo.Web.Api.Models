@@ -54,5 +54,22 @@ namespace Gizmo.Web.Api.Messaging
         /// </summary>
         [MessagePack.Key(7)]
         public decimal Outstanding {  get; init; }
+
+        /// <summary>
+        /// The moment, in UTC, at which the running session of the user will be ended for a reservation on its host.
+        /// Null when no reservation limits the time.
+        /// </summary>
+        /// <remarks>
+        /// <see cref="Time"/> and <see cref="CreditedTime"/> already stop at this moment.
+        /// </remarks>
+        [MessagePack.Key(8)]
+        public System.DateTime? ReservationCutoffTime { get; init; }
+
+        /// <summary>
+        /// The id of the reservation behind <see cref="ReservationCutoffTime"/>.
+        /// Null when no reservation limits the time.
+        /// </summary>
+        [MessagePack.Key(9)]
+        public int? ReservationCutoffId { get; init; }
     }
 }

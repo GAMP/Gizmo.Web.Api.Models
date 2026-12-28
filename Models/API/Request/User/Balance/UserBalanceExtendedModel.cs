@@ -35,5 +35,22 @@
         /// </summary>
         [MessagePack.Key(4)]
         public double? CreditedTime { get; init; }
+
+        /// <summary>
+        /// Gets the moment, in UTC, at which the running session of the user will be ended for a reservation on its host.
+        /// Null when no reservation limits the time.
+        /// </summary>
+        /// <remarks>
+        /// <see cref="Time"/> and <see cref="CreditedTime"/> already stop at this moment.
+        /// </remarks>
+        [MessagePack.Key(5)]
+        public System.DateTime? ReservationCutoffTime { get; init; }
+
+        /// <summary>
+        /// Gets the id of the reservation behind <see cref="ReservationCutoffTime"/>.
+        /// Null when no reservation limits the time.
+        /// </summary>
+        [MessagePack.Key(6)]
+        public int? ReservationCutoffId { get; init; }
     }
 }
