@@ -15,8 +15,12 @@ namespace Gizmo.Web.Api.Models
         public Guid Id { get; set; }
 
         /// <summary>
-        /// The Access Key of the remote control session.
+        /// The key a viewer joins the remote control session with.
         /// </summary>
+        /// <remarks>
+        /// Issued for this request and tied to what the caller may do, see <see cref="CanControl"/>.
+        /// It is not the access key the host's screen caster connects with.
+        /// </remarks>
         [MessagePack.Key(1)]
         public string AccessKey { get; set; } = null!;
 
@@ -34,5 +38,15 @@ namespace Gizmo.Web.Api.Models
         {
             get; init;
         } = null!;
+
+        /// <summary>
+        /// Whether the caller may control the host, and not only watch it.
+        /// </summary>
+        /// <remarks>
+        /// The server enforces this for <see cref="AccessKey"/>: a viewer that joined with a key that may only watch
+        /// has its input dropped. Null when the server did not say, which an older server does not.
+        /// </remarks>
+        [MessagePack.Key(4)]
+        public bool? CanControl { get; init; }
     }
 }
