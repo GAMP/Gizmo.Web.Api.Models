@@ -40,6 +40,25 @@
         [MessagePack.Key(8)]
         public double TimeProduct { get; init; }
 
+        /// <summary>
+        /// Gets the moment, in UTC, at which the running session of the user will be ended for a reservation on its host,
+        /// when that reservation is what limits <see cref="AvailableCreditedTime"/>.
+        /// Null when no reservation limits the credited time.
+        /// </summary>
+        /// <remarks>
+        /// The credited time is the figure the client shows, so this is the cut the client explains.
+        /// <see cref="AvailableCreditedTime"/> already stops at this moment.
+        /// </remarks>
+        [MessagePack.Key(9)]
+        public System.DateTime? CreditedReservationCutoffTime { get; init; }
+
+        /// <summary>
+        /// Gets the time, in seconds, <see cref="AvailableCreditedTime"/> would be without the reservation.
+        /// Meaningful only together with <see cref="CreditedReservationCutoffTime"/>; null then means unlimited time.
+        /// </summary>
+        [MessagePack.Key(10)]
+        public double? CreditedTimeWithoutReservation { get; init; }
+
         /// <inheritdoc/>
         [MessagePack.IgnoreMember()]
         public decimal Balance
