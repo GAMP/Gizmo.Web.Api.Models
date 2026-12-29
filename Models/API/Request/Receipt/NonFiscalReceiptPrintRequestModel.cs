@@ -5,7 +5,7 @@ using MessagePack;
 namespace Gizmo.Web.Api.Models
 {
     /// <summary>
-    /// Requests a non-fiscal receipt print on the caller's effective register.
+    /// Requests a non-fiscal receipt print on the receipt entity's effective register.
     /// </summary>
     [Serializable, MessagePackObject]
     public sealed class NonFiscalReceiptPrintRequestModel
