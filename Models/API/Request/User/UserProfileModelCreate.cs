@@ -18,7 +18,7 @@ namespace Gizmo.Web.Api.Models
         /// <summary>
         /// The username of the user.
         /// </summary>
-        [StringLength(30)]
+        [StringLength(30, MinimumLength = 3)]
         [MessagePack.Key(0)]
         public string Username { get; set; } = null!;
 
